@@ -425,63 +425,22 @@ Push a closing page to `$screen_dir/closed.html`:
 
 Say in terminal: **"Preview closed. No changes were made."**
 
-# STEP 5 — Verification Before Completion
+# STEP 5 — Evaluation
 
-<IRON-LAW>
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
-</IRON-LAW>
+After applying the style change, invoke the `evaluate` skill with the **Style Rubric**.
 
-Before pushing the "change applied" page:
+Provide the Evaluator with:
+- The approved preview (what the user selected)
+- The actual CSS/style changes made
+- The git commit(s) containing the change
 
-1. **Verify syntax** — Check that the modified style file is syntactically valid (no unclosed braces, no typos in property names, no missing semicolons)
-2. **Verify no breakage** — Read nearby styles and confirm nothing else was unintentionally affected by the change
-3. **Run build/lint** — If the project has a build command, CSS linter, or style checker, run it and confirm it passes with exit code 0
-4. **Verify the change matches the preview** — Re-read the modified file and confirm the values match exactly what was shown in the preview
-5. **ONLY THEN** push the success page
+The Evaluator will score: preview fidelity, visual coherence, no side effects.
 
-If ANY verification step fails:
-- Fix the issue
-- Run verification again from the start
-- Do NOT claim success without passing all checks
-- Do NOT use "should work now" — RUN the verification
+If NEEDS_ITERATION: fix the issues, then re-submit. Do not push the completion page until VALIDATED.
 
-Update the progress page during verification. Write `$screen_dir/applying-style.html`:
+Once VALIDATED, push the completion page to `$screen_dir/complete.html`.
 
-```html
-<h2>Applying the change</h2>
-<p class="subtitle">Almost done — verifying the result</p>
-
-<div class="progress-tracker">
-  <div class="progress-step completed">Current style analyzed</div>
-  <div class="progress-step completed">Preview approved</div>
-  <div class="progress-step completed">Change applied</div>
-  <div class="progress-step active">Verifying</div>
-</div>
-
-<div class="section" style="margin-top: 1.5rem;">
-  <h3>What I am doing</h3>
-  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-    <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: rgba(52, 199, 89, 0.1); color: var(--success); font-weight: 500; font-size: 0.9rem;">
-      <span style="width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--success); flex-shrink: 0;"></span>
-      Design updated to match the preview
-    </div>
-    <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: rgba(52, 199, 89, 0.1); color: var(--success); font-weight: 500; font-size: 0.9rem;">
-      <span style="width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--success); flex-shrink: 0;"></span>
-      No other areas affected
-    </div>
-    <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: var(--selected-bg); color: var(--accent); font-weight: 500; font-size: 0.9rem;">
-      <span style="width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--accent); flex-shrink: 0; animation: pulse 1.5s ease-in-out infinite;"></span>
-      Running final checks
-    </div>
-  </div>
-</div>
-
-<p style="color: var(--text-tertiary); margin-top: 1.5rem; font-size: 0.85rem;">
-  Just a moment — confirming everything is correct before wrapping up.
-</p>
-```
-
-After ALL verification passes, push the completion page to `$screen_dir/complete.html`:
+The Evaluator's quality summary (in business language) should be included in the "What was checked" section of the completion page:
 
 ```html
 <h2>Change applied</h2>

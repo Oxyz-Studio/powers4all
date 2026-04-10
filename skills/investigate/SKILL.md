@@ -421,21 +421,22 @@ Push a closing page to `$screen_dir/closed.html`:
 
 Say in terminal: **"Investigation closed. No changes were made."**
 
-# STEP 7 — Verification Before Completion
+# STEP 7 — Evaluation
 
-<IRON-LAW>
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
-</IRON-LAW>
+After implementing the fix, invoke the `evaluate` skill with the **Bug Fix Rubric**.
 
-Before pushing the "fix complete" page:
-1. Run the relevant tests or verification commands
-2. Confirm the fix actually resolves the issue
-3. Check no other functionality is broken
-4. ONLY THEN push the success page
+Provide the Evaluator with:
+- The diagnosis (root cause, what should happen vs. what happened)
+- The defense-in-depth strategy (which layers were reinforced)
+- The git commit(s) containing the fix
 
-If verification fails: return to Phase 1 with new information. Do NOT claim success.
+The Evaluator will score: effective correction, non-regression, defense in depth, case coverage.
 
-Push completion page to `$screen_dir/complete.html`:
+If NEEDS_ITERATION: fix the issues flagged by the Evaluator, then re-submit. Do not push the completion page until VALIDATED.
+
+Once VALIDATED, push the completion page to `$screen_dir/complete.html`.
+
+The Evaluator's quality summary (in business language) should be included in the "Verification" section of the completion page:
 
 ```html
 <h2>Fix applied and verified</h2>
