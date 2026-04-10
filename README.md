@@ -74,16 +74,17 @@ The browser interface should launch automatically.
 | `preview` | Before/after preview of style changes |
 | `using-pa` | Introduction to the skill system |
 
-### Inherited Skills
+### Planner / Generator / Evaluator
 
-| Skill | Purpose |
-|---|---|
-| `writing-plans` | Detailed implementation plans |
-| `executing-plans` | Batch execution with checkpoints |
-| `subagent-driven-development` | Sub-agents for implementation tasks |
-| `requesting-code-review` | Automated code review |
-| `verification-before-completion` | Verification before declaring done |
-| `dispatching-parallel-agents` | Parallel task execution |
+Powers4All follows the [Anthropic Agent Harness](docs/powers4all/specs/2026-04-10-planner-generator-evaluator-design.md) pattern -- three separated roles optimized for Claude Opus 4.6:
+
+| Skill | Role | Purpose |
+|---|---|---|
+| `writing-plans` | **Planner** | Lightweight PRD with user stories and acceptance criteria (no micro-tasks) |
+| `implement` | **Generator** | Feature-by-feature implementation, finds its own technical path |
+| `evaluate` | **Evaluator** | Separate agent, graded rubrics (1-10), feedback loop until quality threshold |
+
+The Evaluator is never the same agent as the Generator -- self-evaluation is fundamentally broken. Every workflow that produces code (`investigate` with fix, `preview` with apply, evolutions) goes through the Generator -> Evaluator loop.
 
 ## Browser interface
 
@@ -99,12 +100,24 @@ The interface uses a lightweight localhost server (zero dependencies) that serve
 
 The agent can also generate custom HTML/CSS for specific needs.
 
+## Architecture
+
+```
+start (orchestrator)
+  |-- investigate --(if fix)--> implement --> evaluate
+  |-- explain                    (no code)
+  |-- preview ----(if apply)--> implement --> evaluate
+  +-- evolution --> writing-plans --> implement --> evaluate
+                     (Planner)      (Generator)   (Evaluator)
+```
+
 ## Philosophy
 
 - **Browser first** -- the terminal is the backend, not the interface
 - **Business language** -- never technical jargon
 - **Zero dependencies** -- nothing to install, no framework
-- **Proven workflow** -- specs, plans, implementation
+- **Planner / Generator / Evaluator** -- separated roles, graded evaluation, no self-review
+- **Trust the model** -- high-level plans, no micro-task sharding, no sprint contracts
 
 ## License
 
