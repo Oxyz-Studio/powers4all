@@ -450,7 +450,7 @@ Say in terminal: **"Check your browser and press Enter when done."**
 
 Wait for Enter. Read `$state_dir/events`.
 
-If **go**: Invoke the `writing-plans` skill to create the implementation plan. After the plan is written, invoke `subagent-driven-development` or `executing-plans` depending on user choice. Push progress updates to the browser during implementation.
+If **go**: Invoke the `writing-plans` skill to create the PRD. After the PRD is written, invoke the `implement` skill. The implement skill handles feature-by-feature implementation with quality evaluation after each feature. Push progress updates to the browser during implementation.
 
 If **wait**: Wait for the user to come back and indicate readiness.
 

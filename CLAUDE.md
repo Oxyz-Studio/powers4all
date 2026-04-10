@@ -31,11 +31,9 @@ Powers4All is a browser-first workflow system for Claude Code, designed for non-
 | `investigate` | Bug diagnosis in business language |
 | `explain` | Answer functional questions with visual explanations |
 | `preview` | Preview style/visual changes before/after |
-| `writing-plans` | Create implementation plans (inherited) |
-| `executing-plans` | Execute plans in batches (inherited) |
-| `subagent-driven-development` | Dispatch subagents for implementation (inherited) |
-| `requesting-code-review` | Review completed work (inherited) |
-| `verification-before-completion` | Verify before declaring done (inherited) |
+| `writing-plans` | Planner — produces PRD with user stories and acceptance criteria |
+| `implement` | Generator — feature-by-feature implementation from PRD |
+| `evaluate` | Evaluator — separate agent, graded rubrics, quality feedback loop |
 
 ### Testing
 

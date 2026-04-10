@@ -43,12 +43,9 @@ Use the `Skill` tool in Claude Code. When you invoke a skill, its content is loa
 | `investigate` | Bug investigation and diagnosis |
 | `explain` | Answering functional questions about the application |
 | `preview` | Previewing style or visual changes |
-| `writing-plans` | Creating implementation plans after design approval |
-| `executing-plans` | Executing implementation plans in batches |
-| `subagent-driven-development` | Dispatching subagents for implementation tasks |
-| `requesting-code-review` | Reviewing completed work |
-| `verification-before-completion` | Verifying work before declaring done |
-| `dispatching-parallel-agents` | Running independent tasks in parallel |
+| `writing-plans` | Creating a PRD (Product Requirements Document) after design approval |
+| `implement` | Feature-by-feature implementation from a PRD |
+| `evaluate` | Quality evaluation with graded rubrics (separate agent, never self-review) |
 
 ### Communication Rules
 
