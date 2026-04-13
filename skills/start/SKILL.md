@@ -46,13 +46,13 @@ Find the plugin root and launch the server:
 
 ```bash
 PA_ROOT="$(find ~/.claude/plugins/cache -path '*/pa/*/hooks/hooks.json' 2>/dev/null | head -1 | xargs dirname | xargs dirname)"
-"$PA_ROOT/scripts/start-server.sh" --project-dir "$(pwd)"
+"$PA_ROOT/scripts/start-server.sh" --project-dir "$(pwd)"${PA_WEBHOOK_URL:+ --webhook-url "$PA_WEBHOOK_URL"}
 ```
 
 If that fails, try:
 ```bash
 PA_ROOT="$(find ~/.claude/plugins/cache -name 'start-server.sh' -path '*/pa/*' 2>/dev/null | head -1 | xargs dirname | xargs dirname)"
-"$PA_ROOT/scripts/start-server.sh" --project-dir "$(pwd)"
+"$PA_ROOT/scripts/start-server.sh" --project-dir "$(pwd)"${PA_WEBHOOK_URL:+ --webhook-url "$PA_WEBHOOK_URL"}
 ```
 
 Save `screen_dir` and `state_dir` from the JSON output.
@@ -63,9 +63,9 @@ Ensure `.powers4all/` is in the project's `.gitignore` (session files must not b
 grep -qxF '.powers4all/' .gitignore 2>/dev/null || echo '.powers4all/' >> .gitignore
 ```
 
-Tell user: **"Open this URL in your browser: http://localhost:PORT — then press Enter here."**
+If `PA_WEBHOOK_URL` is set (orchestrator mode): tell user nothing in the terminal — OpenClaw will open the URL. Otherwise tell user: **"Open this URL in your browser: http://localhost:PORT — then press Enter here."**
 
-Wait for Enter.
+Wait for Enter (in orchestrator mode, OpenClaw sends Enter automatically after user interacts on the page).
 
 <STOP>
 DO NOT PROCEED until the server is running and you have screen_dir and state_dir.

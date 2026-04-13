@@ -50,13 +50,16 @@
       if (!indicator) return;
       const container = target.closest('.options') || target.closest('.cards');
       const selected = container ? container.querySelectorAll('.selected') : [];
+      var wh = window.__PA_WEBHOOK;
       if (selected.length === 0) {
-        indicator.textContent = 'Interagissez ci-dessus, puis revenez au terminal';
+        indicator.textContent = wh
+          ? 'Interagissez ci-dessus'
+          : 'Interagissez ci-dessus, puis revenez au terminal';
       } else if (selected.length === 1) {
         const label = selected[0].querySelector('h3, .content h3, .card-body h3')?.textContent?.trim() || selected[0].dataset.choice;
-        indicator.innerHTML = '<span class="selected-text">' + label + ' sélectionné</span> — retournez au terminal pour continuer';
+        indicator.innerHTML = '<span class="selected-text">' + label + ' sélectionné</span> — ' + (wh ? 'un instant...' : 'retournez au terminal pour continuer');
       } else {
-        indicator.innerHTML = '<span class="selected-text">' + selected.length + ' sélectionnés</span> — retournez au terminal pour continuer';
+        indicator.innerHTML = '<span class="selected-text">' + selected.length + ' sélectionnés</span> — ' + (wh ? 'un instant...' : 'retournez au terminal pour continuer');
       }
     }, 0);
   });
@@ -110,7 +113,7 @@
     // Update indicator
     const indicator = document.getElementById('indicator-text');
     if (indicator) {
-      indicator.innerHTML = '<span class="selected-text">Message envoyé</span> — retournez au terminal pour continuer';
+      indicator.innerHTML = '<span class="selected-text">Message envoyé</span> — ' + (window.__PA_WEBHOOK ? 'un instant...' : 'retournez au terminal pour continuer');
     }
   };
 

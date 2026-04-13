@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
@@ -136,10 +137,14 @@ function handleRequest(req, res) {
       ? (raw => isFullDocument(raw) ? raw : wrapInFrame(raw))(fs.readFileSync(screenFile, 'utf-8'))
       : WAITING_PAGE;
 
+    const configInjection = WEBHOOK_URL
+      ? '<script>window.__PA_WEBHOOK=true;</script>\n'
+      : '';
+
     if (html.includes('</body>')) {
-      html = html.replace('</body>', helperInjection + '\n</body>');
+      html = html.replace('</body>', configInjection + helperInjection + '\n</body>');
     } else {
-      html += helperInjection;
+      html += configInjection + helperInjection;
     }
 
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -227,17 +232,31 @@ function notifyWebhook(event) {
   if (!WEBHOOK_URL) return;
   const payload = JSON.stringify({ session: SESSION_DIR, event });
   const url = new URL(WEBHOOK_URL);
+  const transport = url.protocol === 'https:' ? https : http;
   const options = {
     hostname: url.hostname,
     port: url.port || (url.protocol === 'https:' ? 443 : 80),
     path: url.pathname + url.search,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) }
+    headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) },
+    timeout: 5000
   };
-  const req = http.request(options, () => {});
-  req.on('error', (err) => console.error('Webhook error:', err.message));
-  req.write(payload);
-  req.end();
+
+  function attempt(remaining) {
+    const req = transport.request(options, (res) => { res.resume(); });
+    req.on('error', (err) => {
+      console.error('Webhook error:', err.message);
+      if (remaining > 0) setTimeout(() => attempt(remaining - 1), 1000);
+    });
+    req.on('timeout', () => {
+      req.destroy();
+      if (remaining > 0) setTimeout(() => attempt(remaining - 1), 1000);
+    });
+    req.write(payload);
+    req.end();
+  }
+
+  attempt(2);
 }
 
 function handleMessage(text) {
